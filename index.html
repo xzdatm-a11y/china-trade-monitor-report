@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html class="ios">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, minimal-ui, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>检测报告信息</title>
+<style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#fff;-webkit-text-size-adjust:100%;}body{font-size:14px;line-height:19.6px;color:#000;-webkit-font-smoothing:antialiased;font-family:-apple-system,"SF UI Text","Helvetica Neue",Helvetica,Arial,sans-serif;}#app{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;}#mainpage{position:absolute;left:0;top:0;right:0;bottom:0;}font-size:14px;line-height:19.6px;}[data-k="0"]{height:100%}[data-k="7"]{height:100%}[data-k="43"]{display:none}[data-k="0"]{position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;min-width:0px;min-height:0px;max-width:none;max-height:none;overflow-x:hidden;overflow-y:hidden;z-index:5000;width:100%;height:100%;}[data-k="1"]{position:absolute;top:0px;right:0px;left:0px;box-sizing:border-box;height:44px;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgb(247, 247, 248);font-size:17px;line-height:23.8px;overflow-x:visible;overflow-y:visible;z-index:500;transform:matrix(1, 0, 0, 1, 0, 0);width:100%;}[data-k="1"]::after{display:block;position:absolute;right:0px;bottom:0;left:0px;height:1px;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgb(196, 196, 196);font-size:17px;line-height:23.8px;z-index:15;transform:matrix(1, 0, 0, 0.5, 0, 0);content:"";top:auto;}[data-k="2"]{display:flex;position:absolute;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;height:44px;min-width:0px;min-height:0px;max-width:none;max-height:none;padding-right:8px;padding-left:8px;background-color:rgba(0, 0, 0, 0);font-size:17px;line-height:23.8px;z-index:auto;transform:none;justify-content:space-between;align-items:center;width:100%;}[data-k="3"]{display:flex;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:content-box;width:0px;height:0px;min-width:auto;min-height:auto;max-width:none;max-height:none;margin-right:10px;padding-right:0px;padding-left:0px;font-size:17px;line-height:23.8px;z-index:1;transform:matrix(1, 0, 0, 1, 0, 0);flex-shrink:0;justify-content:flow-start;align-items:center;}[data-k="4"]{display:block;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:content-box;width:236.203px;height:20.3906px;min-width:auto;min-height:auto;max-width:none;max-height:none;padding-right:0px;padding-left:0px;font-size:17px;font-weight:600;line-height:20.4px;text-align:center;text-overflow:ellipsis;white-space:nowrap;overflow-x:hidden;overflow-y:hidden;z-index:1;flex-shrink:10;justify-content:normal;align-items:normal;}[data-k="5"]{display:flex;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:content-box;width:0px;height:0px;min-width:auto;min-height:auto;max-width:none;max-height:none;margin-left:10px;padding-right:0px;padding-left:0px;font-size:17px;line-height:23.8px;z-index:1;transform:matrix(1, 0, 0, 1, 0, 0);flex-shrink:0;justify-content:flow-start;align-items:center;}[data-k="6"]{position:absolute;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgb(239, 239, 244);overflow-x:visible;overflow-y:visible;z-index:auto;transform:matrix(1, 0, 0, 1, 0, 0);width:100%;height:100%;}[data-k="7"]{position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;min-width:0px;min-height:0px;max-width:none;max-height:none;padding-top:44px;background-color:rgba(0, 0, 0, 0);overflow-x:auto;overflow-y:auto;z-index:1;transform:none;width:100%;height:100%;}[data-k="8"]{display:none;position:relative;top:auto;right:auto;bottom:auto;left:auto;box-sizing:content-box;width:auto;height:auto;min-width:0px;min-height:0px;max-width:none;max-height:none;margin-top:35px;margin-bottom:35px;padding-top:0px;font-size:17px;line-height:23.8px;overflow-x:visible;overflow-y:visible;z-index:1;}[data-k="9"]{display:block;position:relative;width:auto;height:auto;min-width:0px;min-height:0px;max-width:none;max-height:none;margin-top:0px;margin-bottom:0px;padding-left:0px;background-color:rgb(255, 255, 255);font-size:17px;line-height:23.8px;z-index:auto;list-style-type:none;}[data-k="9"]::after{display:block;position:absolute;bottom:0px;left:0px;width:100%;height:1px;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgb(200, 199, 204);font-size:17px;line-height:23.8px;z-index:15;list-style-type:none;content:"";}[data-k="10"]{display:list-item;position:relative;box-sizing:border-box;width:auto;height:auto;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgba(0, 0, 0, 0);font-size:17px;line-height:23.8px;list-style-type:none;}[data-k="11"]{display:flex;position:relative;box-sizing:border-box;width:auto;height:auto;min-width:0px;min-height:44px;max-width:none;max-height:none;padding-left:15px;border-top-color:rgb(0, 0, 0);border-bottom-color:rgb(0, 0, 0);color:rgb(0, 0, 0);font-size:17px;line-height:23.8px;overflow-x:hidden;overflow-y:hidden;z-index:0;justify-content:space-between;align-items:center;list-style-type:none;cursor:pointer;}[data-k="12"]{display:flex;position:static;box-sizing:border-box;width:auto;height:auto;min-width:0px;min-height:0px;max-width:none;max-height:none;padding-top:7px;padding-bottom:8px;padding-left:0px;font-size:17px;line-height:23.8px;overflow-x:visible;overflow-y:visible;z-index:auto;flex-shrink:0;justify-content:normal;align-items:center;list-style-type:none;cursor:pointer;}[data-k="13"]{display:block;position:relative;box-sizing:content-box;width:29px;height:29px;min-width:0px;min-height:0px;max-width:none;max-height:none;padding-top:0px;padding-bottom:0px;border-top-color:rgb(255, 255, 255);border-bottom-color:rgb(255, 255, 255);border-top-left-radius:50%;border-top-right-radius:50%;border-bottom-left-radius:50%;border-bottom-right-radius:50%;background-color:rgb(238, 53, 15);background-position:50% 50%;background-size:100% auto;background-repeat:no-repeat;color:rgb(255, 255, 255);font-size:17px;font-style:normal;line-height:29px;text-align:center;vertical-align:middle;flex-shrink:1;align-items:normal;list-style-type:none;cursor:pointer;}[data-k="14"]{display:flex;position:relative;box-sizing:border-box;width:100%;height:auto;min-width:0px;min-height:44px;max-width:none;max-height:none;margin-left:15px;padding-top:8px;padding-right:35px;padding-bottom:8px;padding-left:0px;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D'8px'%20height%3D'13px'%20viewBox%3D'0%200%208%2013'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%3E%3Cpolygon%20fill%3D'%23c7c7cc'%20transform%3D'translate(1.500000%2C%206.500000)%20rotate(-45.000000)%20translate(-1.500000%2C%20-6.500000)%20'%20points%3D'6%2011%206%202%204%202%204%209%20-3%209%20-3%2011%205%2011'%3E%3C%2Fpolygon%3E%3C%2Fsvg%3E");background-position:calc(100% - 15px) 50%;background-size:8px 13px;background-repeat:no-repeat;font-size:17px;line-height:23.8px;overflow-x:visible;overflow-y:visible;z-index:auto;justify-content:space-between;align-items:center;align-self:stretch;list-style-type:none;cursor:pointer;}[data-k="14"]::after{display:none;position:absolute;bottom:0px;left:0px;width:100%;height:1px;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgb(200, 199, 204);font-size:17px;line-height:23.8px;z-index:15;list-style-type:none;cursor:pointer;content:"";}[data-k="15"]{display:block;position:relative;box-sizing:content-box;width:auto;height:auto;min-width:0px;min-height:0px;max-width:100%;max-height:none;margin-left:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;background-image:none;background-position:0% 0%;background-size:auto;background-repeat:repeat;font-size:17px;line-height:23.8px;text-overflow:ellipsis;white-space:nowrap;overflow-x:hidden;overflow-y:hidden;justify-content:normal;align-items:normal;align-self:auto;list-style-type:none;cursor:pointer;}[data-k="16"]{position:static;width:auto;height:auto;min-width:0px;min-height:0px;max-width:none;max-height:none;font-size:12px;line-height:14.4px;text-overflow:clip;white-space:normal;overflow-x:visible;overflow-y:visible;list-style-type:none;cursor:pointer;}[data-k="17"]{display:flex;position:static;box-sizing:content-box;width:auto;height:auto;min-width:0px;min-height:0px;max-width:none;max-height:none;margin-left:auto;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:5px;border-top-color:rgb(142, 142, 147);border-bottom-color:rgb(142, 142, 147);background-image:none;background-position:0% 0%;background-size:auto;background-repeat:repeat;color:rgb(142, 142, 147);font-size:17px;line-height:23.8px;white-space:nowrap;flex-shrink:0;justify-content:normal;align-items:normal;align-self:auto;list-style-type:none;cursor:pointer;}[data-k="18"]{position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:content-box;min-width:0px;min-height:0px;max-width:none;max-height:none;margin-top:35px;margin-bottom:35px;padding-top:0px;font-size:17px;line-height:23.8px;overflow-x:visible;overflow-y:visible;z-index:1;}[data-k="19"]{position:relative;top:0px;right:0px;bottom:0px;left:0px;min-width:0px;min-height:0px;max-width:none;max-height:none;margin-top:0px;margin-bottom:0px;padding-left:0px;background-color:rgb(255, 255, 255);font-size:17px;line-height:23.8px;z-index:auto;list-style-type:none;width:100%;height:100%;}[data-k="19"]::after{display:block;position:absolute;right:0px;bottom:0px;left:0px;height:1px;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgb(200, 199, 204);font-size:17px;line-height:23.8px;z-index:15;transform:matrix(1, 0, 0, 0.5, 0, 0);list-style-type:none;content:"";}[data-k="20"]{display:list-item;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;height:44px;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgba(0, 0, 0, 0);font-size:17px;line-height:23.8px;list-style-type:none;width:100%;}[data-k="21"]{display:flex;position:static;top:auto;right:auto;bottom:auto;left:auto;box-sizing:border-box;height:44px;min-width:0px;min-height:44px;max-width:none;max-height:none;padding-left:15px;font-size:17px;line-height:23.8px;justify-content:space-between;align-items:center;list-style-type:none;width:100%;}[data-k="22"]{display:block;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;height:44px;min-width:0px;min-height:44px;max-width:none;max-height:none;padding-top:8px;padding-right:15px;padding-bottom:8px;padding-left:0px;font-size:17px;line-height:23.8px;justify-content:space-between;align-items:center;align-self:stretch;list-style-type:none;width:100%;}[data-k="22"]::after{display:block;position:absolute;right:0px;bottom:0;left:0px;height:1px;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgb(200, 199, 204);font-size:17px;line-height:23.8px;z-index:15;transform:matrix(1, 0, 0, 0.5, 0, 0);list-style-type:none;content:"";top:auto;}[data-k="23"]{position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:content-box;height:12px;min-width:0px;min-height:0px;max-width:100%;max-height:none;padding-top:0px;padding-right:0px;padding-bottom:0px;font-size:12px;line-height:12px;text-overflow:ellipsis;white-space:nowrap;vertical-align:top;flex-shrink:0;justify-content:normal;align-items:normal;align-self:auto;list-style-type:none;width:100%;}[data-k="24"]{position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:content-box;height:0px;min-width:0px;min-height:0px;max-width:none;max-height:none;margin-bottom:-8px;padding-top:0px;padding-right:0px;padding-bottom:0px;font-size:17px;line-height:23.8px;justify-content:normal;align-items:normal;align-self:auto;list-style-type:none;width:100%;}[data-k="25"]{position:static;top:auto;right:auto;bottom:auto;left:auto;height:0px;min-width:0px;min-height:0px;max-width:none;max-height:none;margin-bottom:0px;font-size:17px;line-height:23.8px;list-style-type:none;width:100%;}[data-k="26"]{position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:content-box;height:23.7969px;min-width:0px;min-height:0px;max-width:none;max-height:none;margin-bottom:-8px;padding-top:0px;padding-right:0px;padding-bottom:0px;font-size:17px;line-height:23.8px;justify-content:normal;align-items:normal;align-self:auto;list-style-type:none;width:100%;}[data-k="27"]{position:static;top:auto;right:auto;bottom:auto;left:auto;height:23.7969px;min-width:0px;min-height:0px;max-width:none;max-height:none;margin-bottom:0px;font-size:17px;line-height:23.8px;list-style-type:none;width:100%;}[data-k="28"]{display:list-item;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgba(0, 0, 0, 0);font-size:17px;line-height:23.8px;list-style-type:none;width:100%;}[data-k="29"]{display:flex;position:static;top:auto;right:auto;bottom:auto;left:auto;box-sizing:border-box;min-width:0px;min-height:44px;max-width:none;max-height:none;padding-left:15px;font-size:17px;line-height:23.8px;justify-content:space-between;align-items:center;list-style-type:none;width:100%;height:100%;}[data-k="30"]{display:block;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;min-width:0px;min-height:44px;max-width:none;max-height:none;padding-top:8px;padding-right:15px;padding-bottom:8px;padding-left:0px;font-size:17px;line-height:23.8px;justify-content:space-between;align-items:center;align-self:stretch;list-style-type:none;width:100%;height:100%;}[data-k="30"]::after{display:block;position:absolute;right:0px;bottom:0px;left:0px;height:1px;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgb(200, 199, 204);font-size:17px;line-height:23.8px;z-index:15;transform:matrix(1, 0, 0, 0.5, 0, 0);list-style-type:none;content:"";}[data-k="31"]{position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:content-box;min-width:0px;min-height:0px;max-width:none;max-height:none;margin-bottom:-8px;padding-top:0px;padding-right:0px;padding-bottom:0px;font-size:17px;line-height:23.8px;justify-content:normal;align-items:normal;align-self:auto;list-style-type:none;width:100%;height:calc(100% - 20px);}[data-k="32"]{position:static;top:auto;right:auto;bottom:auto;left:auto;min-width:0px;min-height:0px;max-width:none;max-height:none;margin-bottom:0px;font-size:17px;line-height:23.8px;list-style-type:none;width:100%;height:100%;}[data-k="33"]{display:block;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;min-width:0px;min-height:44px;max-width:none;max-height:none;padding-top:8px;padding-right:15px;padding-bottom:8px;padding-left:0px;font-size:17px;line-height:23.8px;justify-content:space-between;align-items:center;align-self:stretch;list-style-type:none;width:100%;height:100%;}[data-k="33"]::after{display:none;position:absolute;bottom:0px;left:0px;width:100%;height:1px;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgb(200, 199, 204);font-size:17px;line-height:23.8px;z-index:15;list-style-type:none;content:"";}[data-k="34"]{position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:content-box;height:44px;min-width:0px;min-height:0px;max-width:none;max-height:none;margin-top:35px;margin-bottom:35px;padding-top:0px;font-size:17px;line-height:23.8px;overflow-x:visible;overflow-y:visible;z-index:1;}[data-k="35"]{position:relative;top:0px;right:0px;bottom:0px;left:0px;height:44px;min-width:0px;min-height:0px;max-width:none;max-height:none;margin-top:0px;margin-bottom:0px;padding-left:0px;background-color:rgb(255, 255, 255);font-size:17px;line-height:23.8px;z-index:auto;list-style-type:none;width:100%;}[data-k="35"]::after{display:block;position:absolute;right:0px;bottom:0;left:0px;height:1px;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgb(200, 199, 204);font-size:17px;line-height:23.8px;z-index:15;transform:matrix(1, 0, 0, 0.5, 0, 0);list-style-type:none;content:"";top:auto;}[data-k="36"]{display:flex;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;height:44px;min-width:0px;min-height:44px;max-width:none;max-height:none;padding-left:15px;border-top-color:rgb(0, 0, 0);border-bottom-color:rgb(0, 0, 0);color:rgb(0, 0, 0);font-size:17px;line-height:23.8px;overflow-x:hidden;overflow-y:hidden;z-index:0;justify-content:space-between;align-items:center;list-style-type:none;cursor:pointer;width:100%;}[data-k="37"]{display:flex;position:static;top:auto;right:auto;bottom:auto;left:auto;box-sizing:border-box;width:29px;height:44px;min-width:auto;min-height:auto;max-width:none;max-height:none;padding-top:7px;padding-bottom:8px;padding-left:0px;font-size:17px;line-height:23.8px;overflow-x:visible;overflow-y:visible;z-index:auto;flex-shrink:0;justify-content:normal;align-items:center;list-style-type:none;cursor:pointer;}[data-k="38"]{display:block;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:content-box;width:29px;height:29px;min-width:auto;min-height:auto;max-width:none;max-height:none;padding-top:0px;padding-bottom:0px;border-top-color:rgb(255, 255, 255);border-bottom-color:rgb(255, 255, 255);border-top-left-radius:50%;border-top-right-radius:50%;border-bottom-left-radius:50%;border-bottom-right-radius:50%;background-color:rgb(238, 53, 15);background-position:50% 50%;background-size:100% auto;background-repeat:no-repeat;color:rgb(255, 255, 255);font-size:17px;font-style:normal;line-height:29px;text-align:center;vertical-align:middle;flex-shrink:1;align-items:normal;list-style-type:none;cursor:pointer;}[data-k="39"]{display:flex;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;height:44px;min-width:0px;min-height:44px;max-width:none;max-height:none;margin-left:15px;padding-top:8px;padding-right:35px;padding-bottom:8px;padding-left:0px;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D'8px'%20height%3D'13px'%20viewBox%3D'0%200%208%2013'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%3E%3Cpolygon%20fill%3D'%23c7c7cc'%20transform%3D'translate(1.500000%2C%206.500000)%20rotate(-45.000000)%20translate(-1.500000%2C%20-6.500000)%20'%20points%3D'6%2011%206%202%204%202%204%209%20-3%209%20-3%2011%205%2011'%3E%3C%2Fpolygon%3E%3C%2Fsvg%3E");background-position:calc(100% - 15px) 50%;background-size:8px 13px;background-repeat:no-repeat;font-size:17px;line-height:23.8px;overflow-x:visible;overflow-y:visible;z-index:auto;justify-content:space-between;align-items:center;align-self:stretch;list-style-type:none;cursor:pointer;width:calc(100% - 44px);}[data-k="39"]::after{display:none;position:absolute;bottom:0px;left:0px;width:100%;height:1px;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgb(200, 199, 204);font-size:17px;line-height:23.8px;z-index:15;list-style-type:none;cursor:pointer;content:"";}[data-k="40"]{display:block;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:content-box;width:48px;height:14.3906px;min-width:0px;min-height:auto;max-width:100%;max-height:none;margin-left:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;background-image:none;background-position:0% 0%;background-size:auto;background-repeat:repeat;font-size:17px;line-height:23.8px;text-overflow:ellipsis;white-space:nowrap;overflow-x:hidden;overflow-y:hidden;justify-content:normal;align-items:normal;align-self:auto;list-style-type:none;cursor:pointer;}[data-k="41"]{position:static;top:auto;right:auto;bottom:auto;left:auto;width:48px;height:14.3906px;min-width:0px;min-height:0px;max-width:none;max-height:none;font-size:12px;line-height:14.4px;text-overflow:clip;white-space:normal;overflow-x:visible;overflow-y:visible;list-style-type:none;cursor:pointer;}[data-k="42"]{display:flex;position:static;top:auto;right:auto;bottom:auto;left:auto;box-sizing:content-box;width:34px;height:23.7969px;min-width:auto;min-height:auto;max-width:none;max-height:none;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:5px;border-top-color:rgb(142, 142, 147);border-bottom-color:rgb(142, 142, 147);background-image:none;background-position:0% 0%;background-size:auto;background-repeat:repeat;color:rgb(142, 142, 147);font-size:17px;line-height:23.8px;white-space:nowrap;flex-shrink:0;justify-content:normal;align-items:normal;align-self:auto;list-style-type:none;cursor:pointer;margin-left:auto;}[data-k="43"]{position:absolute;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgb(239, 239, 244);width:100%;height:100%;}[data-k="44"]{position:absolute;top:0px;right:0px;left:0px;box-sizing:border-box;height:44px;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgb(247, 247, 248);font-size:17px;line-height:23.8px;z-index:500;transform:matrix(1, 0, 0, 1, 0, 0);width:100%;}[data-k="44"]::after{display:block;position:absolute;right:0px;bottom:0;left:0px;height:1px;min-width:0px;min-height:0px;max-width:none;max-height:none;background-color:rgb(196, 196, 196);font-size:17px;line-height:23.8px;z-index:15;transform:matrix(1, 0, 0, 0.5, 0, 0);content:"";top:auto;}[data-k="45"]{display:flex;position:absolute;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;height:44px;min-width:0px;min-height:0px;max-width:none;max-height:none;padding-right:8px;padding-left:8px;background-color:rgba(0, 0, 0, 0);font-size:17px;line-height:23.8px;z-index:auto;transform:none;justify-content:space-between;align-items:center;width:100%;}[data-k="46"]{display:flex;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:content-box;width:56.7969px;height:44px;min-width:auto;min-height:auto;max-width:none;max-height:none;margin-right:10px;padding-right:0px;padding-left:0px;font-size:17px;line-height:23.8px;z-index:1;transform:matrix(1, 0, 0, 1, 0, 0);flex-shrink:0;justify-content:flow-start;align-items:center;}[data-k="47"]{display:flex;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;width:56.7969px;height:44px;min-width:auto;min-height:auto;max-width:none;max-height:none;margin-right:0px;border-top-color:rgb(0, 122, 255);border-bottom-color:rgb(0, 122, 255);color:rgb(0, 122, 255);font-size:17px;line-height:44px;z-index:1;transform:matrix(1, 0, 0, 1, 0, 0);flex-shrink:1;justify-content:flow-start;align-items:center;cursor:pointer;}[data-k="48"]{display:block;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:content-box;width:12px;height:20px;min-width:auto;min-height:auto;max-width:none;max-height:none;border-top-color:rgb(0, 122, 255);border-bottom-color:rgb(0, 122, 255);background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D'12'%20height%3D'20'%20viewBox%3D'0%200%2012%2020'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%3E%3Cpath%20d%3D'M.18261596%209.4221638c.0352203-.05148305.07573462-.10050698.1215468-.14631917L9.1425872.4374202c.5830904-.58309038%201.52656832-.5849888%202.11643872.00488163.5857864.58578644.591222%201.53009836.0048816%202.11643873L3.82594417%209.9967039l7.43188553%207.4318855c.5830904.5830904.5849888%201.5265683-.0048817%202.1164387-.5857864.5857865-1.5300983.591222-2.11643868.0048816L.2980849%2010.7114853c-.3526746-.3526746-.3939974-.89699-.11546894-1.2893215z'%20fill%3D'%23007aff'%20fill-rule%3D'evenodd'%2F%3E%3C%2Fsvg%3E");background-position:50% 50%;background-size:100% auto;background-repeat:no-repeat;color:rgb(0, 122, 255);font-size:17px;font-style:normal;line-height:44px;vertical-align:middle;z-index:auto;transform:none;justify-content:normal;align-items:normal;cursor:pointer;}[data-k="49"]{display:block;position:static;top:auto;right:auto;bottom:auto;left:auto;box-sizing:content-box;width:37.7969px;height:44px;min-width:auto;min-height:auto;max-width:none;max-height:none;margin-left:7px;border-top-color:rgb(0, 122, 255);border-bottom-color:rgb(0, 122, 255);color:rgb(0, 122, 255);font-size:17px;line-height:44px;z-index:auto;transform:none;justify-content:normal;align-items:normal;cursor:pointer;}[data-k="50"]{display:block;position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:content-box;width:68px;height:20.3906px;min-width:auto;min-height:auto;max-width:none;max-height:none;padding-right:0px;padding-left:0px;font-size:17px;font-weight:600;line-height:20.4px;text-align:center;text-overflow:ellipsis;white-space:nowrap;overflow-x:hidden;overflow-y:hidden;z-index:1;flex-shrink:10;justify-content:normal;align-items:normal;}[data-k="51"]{position:relative;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;min-width:0px;min-height:0px;max-width:none;max-height:none;padding-top:44px;background-color:rgba(0, 0, 0, 0);overflow-x:hidden;overflow-y:hidden;z-index:1;width:100%;height:100%;}[data-k="52"]{display:inline;position:static;top:auto;right:auto;bottom:auto;left:auto;box-sizing:content-box;min-width:0px;min-height:0px;max-width:none;max-height:none;padding-top:0px;border-top-width:0px;border-right-width:0px;border-bottom-width:0px;border-left-width:0px;border-top-style:inset;border-bottom-style:inset;border-style:inset;overflow-x:clip;overflow-y:clip;z-index:auto;width:100%;height:calc(100% - 44px);}</style>
+</head>
+<body>
+<div id="app">
+<div class="view view-main view-init" data-k="0"><div id="mainpage"><div class="navbar" data-k="1"><div class="navbar-inner" data-k="2">
+                        <div class="left" data-k="3"></div>
+                        <div class="title" data-k="4" style="left: 0px;">检测报告：JHFJBW26-000012</div>
+                        <div class="right" data-k="5"></div>
+                    </div></div>
+            <div class="page page-current" data-k="6">
+                
+                <div class="page-content" data-k="7">
+                    <div class="list" style="display:none" data-k="8">
+                        <ul data-k="9">
+                            <li data-k="10">
+                                <a href="/showreport/" class="item-link item-content" data-k="11">
+                                    <div class="item-media" data-k="12"><i class="icon icon-ff" data-k="13">报</i></div>
+                                    <div class="item-inner" data-k="14">
+                                        <div class="item-title" data-k="15">
+                                            <div class="item-header" data-k="16">检测报告</div>
+                                        </div>
+                                        <div class="item-after" data-k="17">查看</div>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <form class="list" id="my-form" data-k="18">
+                        <ul data-k="19">
+                            <li data-k="20">
+                                <div class="item-content item-input" data-k="21">
+                                    <div class="item-inner" data-k="22">
+                                        <div class="item-title item-label" data-k="23">工程名称</div>
+                                        <div class="item-input-wrap" data-k="24">
+                                            <div data-k="25"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li data-k="20">
+                                <div class="item-content item-input" data-k="21">
+                                    <div class="item-inner" data-k="22">
+                                        <div class="item-title item-label" data-k="23">检测项目</div>
+                                        <div class="item-input-wrap" data-k="26">
+                                            <div data-k="27">绝热用挤塑聚苯乙烯泡沫塑料</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li data-k="20">
+                                <div class="item-content item-input" data-k="21">
+                                    <div class="item-inner" data-k="22">
+                                        <div class="item-title item-label" data-k="23">结构部位</div>
+                                        <div class="item-input-wrap" data-k="24">
+                                            <div data-k="25"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li data-k="20">
+                                <div class="item-content item-input" data-k="21">
+                                    <div class="item-inner" data-k="22">
+                                        <div class="item-title item-label" data-k="23">检测单位</div>
+                                        <div class="item-input-wrap" data-k="26">
+                                            <div data-k="27">包头冶金建筑研究院</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li data-k="20">
+                                <div class="item-content item-input" data-k="21">
+                                    <div class="item-inner" data-k="22">
+                                        <div class="item-title item-label" data-k="23">委托单位</div>
+                                        <div class="item-input-wrap" data-k="26">
+                                            <div data-k="27">内蒙古昊盛煤业有限公司</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li data-k="20">
+                                <div class="item-content item-input" data-k="21">
+                                    <div class="item-inner" data-k="22">
+                                        <div class="item-title item-label" data-k="23">检测类别</div>
+                                        <div class="item-input-wrap" data-k="26">
+                                            <div data-k="27">来样委托</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                                <li data-k="28">
+                                    <div class="item-content item-input" data-k="29">
+                                        <div class="item-inner" data-k="30">
+                                            <div class="item-title item-label" data-k="23">检测标准</div>
+                                            <div class="item-input-wrap" data-k="31">
+                                                <div data-k="32">《绝热用挤塑聚苯乙烯泡沫塑料(XPS)》 GB/T 10801.2-2018</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li data-k="28">
+                                    <div class="item-content item-input" data-k="29">
+                                        <div class="item-inner" data-k="30">
+                                            <div class="item-title item-label" data-k="23">样品名称</div>
+                                            <div class="item-input-wrap" data-k="31">
+                                                <div data-k="32">绝热聚苯板（XPS）薄抹灰外墙外保温系统材料 挤塑板</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li data-k="20">
+                                    <div class="item-content item-input" data-k="21">
+                                        <div class="item-inner" data-k="22">
+                                            <div class="item-title item-label" data-k="23">生产厂家</div>
+                                            <div class="item-input-wrap" data-k="26">
+                                                <div data-k="27">内蒙古赢州美塑保温材料有限公司</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                    <li data-k="20">
+                                        <div class="item-content item-input" data-k="21">
+                                            <div class="item-inner" data-k="22">
+                                                <div class="item-title item-label" data-k="23">委托日期</div>
+                                                <div class="item-input-wrap" data-k="26">
+                                                    <div data-k="27">2026-11-09</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li data-k="20">
+                                        <div class="item-content item-input" data-k="21">
+                                            <div class="item-inner" data-k="22">
+                                                <div class="item-title item-label" data-k="23">检测日期</div>
+                                                <div class="item-input-wrap" data-k="26">
+                                                    <div data-k="27">2026-11-10</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                            <li data-k="20">
+                                                <div class="item-content item-input" data-k="21">
+                                                    <div class="item-inner" data-k="22">
+                                                        <div class="item-title item-label" data-k="23">审核日期</div>
+                                                        <div class="item-input-wrap" data-k="26">
+                                                            <div data-k="27">2026-11-12</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        <li data-k="20">
+                                            <div class="item-content item-input" data-k="21">
+                                                <div class="item-inner" data-k="22">
+                                                    <div class="item-title item-label" data-k="23">批准日期</div>
+                                                    <div class="item-input-wrap" data-k="26">
+                                                        <div data-k="27">2026-11-12</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                <li data-k="20">
+                                    <div class="item-content item-input" data-k="21">
+                                        <div class="item-inner" data-k="22">
+                                            <div class="item-title item-label" data-k="23">报告日期</div>
+                                            <div class="item-input-wrap" data-k="26">
+                                                <div data-k="27">2026-11-12</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li data-k="20">
+                                    <div class="item-content item-input" data-k="21">
+                                        <div class="item-inner" data-k="22">
+                                            <div class="item-title item-label" data-k="23">主检</div>
+                                            <div class="item-input-wrap" data-k="26">
+                                                <div data-k="27">郄文婷</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li data-k="20">
+                                    <div class="item-content item-input" data-k="21">
+                                        <div class="item-inner" data-k="22">
+                                            <div class="item-title item-label" data-k="23">副检</div>
+                                            <div class="item-input-wrap" data-k="26">
+                                                <div data-k="27">胡静</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li data-k="20">
+                                    <div class="item-content item-input" data-k="21">
+                                        <div class="item-inner" data-k="22">
+                                            <div class="item-title item-label" data-k="23">审核人</div>
+                                            <div class="item-input-wrap" data-k="26">
+                                                <div data-k="27">王旭雁</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li data-k="20">
+                                    <div class="item-content item-input" data-k="21">
+                                        <div class="item-inner" data-k="22">
+                                            <div class="item-title item-label" data-k="23">批准人</div>
+                                            <div class="item-input-wrap" data-k="26">
+                                                <div data-k="27">赵乐</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li data-k="20">
+                                    <div class="item-content item-input" data-k="21">
+                                        <div class="item-inner" data-k="22">
+                                            <div class="item-title item-label" data-k="23">唯一标识</div>
+                                            <div class="item-input-wrap" data-k="24">
+                                                <div data-k="25"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li data-k="28">
+                                    <div class="item-content item-input" data-k="29">
+                                        <div class="item-inner" data-k="30">
+                                            <div class="item-title item-label" data-k="23">检测参数</div>
+                                            <div class="item-input-wrap" data-k="31">
+                                                <div data-k="32">导热系数、(压缩强度、氧指数、导热系数(25℃)、可燃性、单体燃烧);</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li data-k="20">
+                                    <div class="item-content item-input" data-k="21">
+                                        <div class="item-inner" data-k="22">
+                                            <div class="item-title item-label" data-k="23">结论状态</div>
+                                            <div class="item-input-wrap" data-k="26">
+                                                <div data-k="27">合格</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li data-k="28">
+                                    <div class="item-content item-input" data-k="29">
+                                        <div class="item-inner" data-k="33">
+                                            <div class="item-title item-label" data-k="23">检测结论</div>
+                                            <div class="item-input-wrap" data-k="31">
+                                                <div data-k="32">试样JHFJBW26-000012，所检压缩强度、导热系数符合《绝热用挤塑聚苯乙烯泡沫塑料(XPS)》 GB/T 10801.2-2018标准要求；燃烧性能符合《建筑材料及制品燃烧性能分级》GB 8624-2012标准中  B1（C）的规定要求。
+</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                        </ul>
+                    </form>
+                    <div class="list" style="" data-k="34">
+                        <ul data-k="35">
+                            <li data-k="20">
+                                <a href="/showreport/" class="item-link item-content" data-k="36">
+                                    <div class="item-media" data-k="37"><i class="icon icon-ff" data-k="38">报</i></div>
+                                    <div class="item-inner" data-k="39">
+                                        <div class="item-title" data-k="40">
+                                            <div class="item-header" data-k="41">检测报告</div>
+                                        </div>
+                                        <div class="item-after" data-k="42">查看</div>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="page page-current" id="subpage" data-k="43" style="transform: none;">
+            <div class="navbar" data-k="44">
+                <div class="navbar-inner sliding" data-k="45">
+                    <div class="left" data-k="46">
+                        <a href="#" class="link back" data-k="47">
+                            <i class="icon icon-back" data-k="48"></i>
+                            <span class="ios-only" data-k="49">Back</span>
+                        </a>
+                    </div>
+                    <div class="title" data-k="50">检测报告</div>
+                </div>
+            </div>
+            <div class="page-content" id="myContent" style="overflow:hidden;" data-k="51"><iframe frameborder="0" data-src="error.html" style="width:100%;height:100%;overflow:hidden;" data-k="52"></iframe></div>
+        </div>
+</div>
+</div>
+<script>
+(function(){
+  var view = document.querySelector('#app .view');
+  var main = document.getElementById('mainpage');
+  var sub  = document.getElementById('subpage');
+  var EASE = 'transform 400ms cubic-bezier(.36,.66,.04,1)';
+  var busy = false;
+  var frame = sub.querySelector('iframe');
+  var frameSrc = frame ? (frame.getAttribute('data-src') || frame.getAttribute('src') || 'error.html') : null;
+  if (frame) frame.removeAttribute('src');
+  function loadFrame(){
+    if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frameSrc);
+  }
+  function open(){
+    if (busy || sub.style.display === 'block') return;
+    busy = true;
+    sub.style.display = 'block';
+    loadFrame();
+    sub.style.transition = 'none'; main.style.transition = 'none';
+    sub.style.transform = 'translate3d(100%,0,0)';
+    main.style.transform = 'translate3d(0,0,0)';
+    void sub.offsetWidth;
+    sub.style.transition = EASE; main.style.transition = EASE;
+    sub.style.transform = 'translate3d(0,0,0)';
+    main.style.transform = 'translate3d(-20%,0,0)';
+    try { history.pushState({p:'sub'}, '', '/showreport/'); } catch(e){}
+    setTimeout(function(){
+      // 兜底：若过渡帧被节流未执行，直接落位
+      sub.style.transform = 'translate3d(0,0,0)';
+      main.style.transform = 'translate3d(-20%,0,0)';
+      busy = false;
+    }, 450);
+  }
+  function close(){
+    if (busy || sub.style.display !== 'block') return;
+    busy = true;
+    sub.style.transition = EASE; main.style.transition = EASE;
+    sub.style.transform = 'translate3d(100%,0,0)';
+    main.style.transform = 'translate3d(0,0,0)';
+    setTimeout(function(){ sub.style.display = 'none'; busy = false; }, 420);
+    try { history.pushState({p:'main'}, '', '/'); } catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.tagName === 'A') break;
+      t = t.parentNode;
+    }
+    if (!t || t === document) return;
+    var href = t.getAttribute('href') || '';
+    if (href === '/showreport/') { e.preventDefault(); open(); return; }
+    if ((' ' + t.className + ' ').indexOf(' back ') > -1) { e.preventDefault(); close(); return; }
+  }, false);
+  window.addEventListener('popstate', function(){
+    if (sub.style.display === 'block') close(); else open();
+  });
+})();
+</script>
+</body>
+</html>

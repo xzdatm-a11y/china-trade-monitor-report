@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+<title>检测报告</title>
+<style>
+  * { box-sizing: border-box; -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #000;
+    background: #fff;
+    padding: 14px 10px 40px;
+    word-wrap: break-word;
+  }
+  h1 {
+    color: #f00;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 0 0 10px;
+    line-height: 1.35;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 12px 0 14px;
+  }
+  h2, .err-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 14px 0 6px;
+  }
+  p { margin: 8px 0; }
+  .label { font-weight: bold; }
+  pre {
+    background: #ffffe0;
+    border: 1px solid #e5e5c0;
+    padding: 10px 12px;
+    margin: 6px 0 14px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    word-break: break-all;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .file-line { font-weight: bold; margin: 8px 0 14px; }
+  @media screen and (min-width: 600px) {
+    body { font-size: 16px; padding: 20px 30px 60px; max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 26px; }
+    h2, .err-title { font-size: 18px; }
+    pre { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<h1>"/Q"应用程序中的服务器错误。</h1>
+<hr>
+<h2>没有下载到pdf文件!</h2>
+<p>说明: 执行当前 Web 请求期间，出现未经处理的异常。请检查堆栈跟踪信息，以了解有关该错误以及代码中导致错误的出处的详细信息。</p>
+<p><span class="label">异常详细信息:</span> System.Exception: 没有下载到pdf文件!</p>
+<p class="label">源错误:</p>
+<pre>行 315:                if
+(File.Exists(tempFile) &amp;&amp; new
+FileInfo(tempFile).Length &lt; 5 *
+1024)
+行 316:                {
+行 317:                    throw new
+Exception("没有下载到pdf文件!");
+行 318:                }
+行 319:                url =
+"http://wx.zgjyjc.cn/Q/tempData/" +
+Path.GetFileName(tempFile);</pre>
+<p class="file-line">源文件: e:\QrCodeValidate\ShowReport.aspx.cs    行: 317</p>
+<p class="label">堆栈跟踪:</p>
+<pre>[Exception: 没有下载到pdf文件!]
+   ShowReport.GetPdfFile2(String
+url) in
+e:\QrCodeValidate\ShowReport.aspx.cs:317
+
+   ShowReport.showPdfReportByPdfFile2
+(String[] ar, Int32 encodeType,
+Int32 printType, String protocol,
+String sysPrimaryKey,
+e:\QrCodeValidate\ShowReport.aspx</pre>
+</body>
+</html>
